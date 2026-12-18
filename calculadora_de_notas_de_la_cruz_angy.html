@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Notas | De la cruz Angy</title>
+    <!-- Cargamos Tailwind CSS para el diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente moderna Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos de Lucide para darle un toque visual atractivo -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e5edff 50%, #f5f3ff 100%);
+        }
+        /* Animación suave para la aparición del resultado */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animate-result {
+            animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Ocultar flechas predeterminadas en inputs numéricos */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Contenedor principal tipo tarjeta moderna -->
+    <main class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl shadow-indigo-100/80 border border-white overflow-hidden">
+        
+        <!-- Encabezado con degradado -->
+        <div class="bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white text-center relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
+            <div class="absolute -left-6 -bottom-6 w-20 h-20 bg-white/10 rounded-full blur-lg"></div>
+            
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md mb-3 shadow-inner">
+                <i data-lucide="graduation-cap" class="w-7 h-7 text-white"></i>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight">Calculadora de Notas</h1>
+            <p class="text-indigo-100 text-sm mt-1">Ingresa tus 3 calificaciones (0 - 10)</p>
+        </div>
+
+        <!-- Cuerpo del formulario -->
+        <div class="p-6 sm:p-8">
+            <form id="gradeForm" class="space-y-4" novalidate>
+                
+                <!-- Campo Nota 1 -->
+                <div>
+                    <label for="nota1" class="block text-sm font-medium text-slate-700 mb-1.5 flex items-center justify-between">
+                        <span>Primera calificación</span>
+                        <span class="text-xs text-slate-400">Parcial 1</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </div>
+                        <input 
+                            type="number" 
+                            id="nota1" 
+                            step="0.01" 
+                            min="0" 
+                            max="10" 
+                            placeholder="Ej: 8.5"
+                            class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Campo Nota 2 -->
+                <div>
+                    <label for="nota2" class="block text-sm font-medium text-slate-700 mb-1.5 flex items-center justify-between">
+                        <span>Segunda calificación</span>
+                        <span class="text-xs text-slate-400">Parcial 2</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                        </div>
+                        <input 
+                            type="number" 
+                            id="nota2" 
+                            step="0.01" 
+                            min="0" 
+                            max="10" 
+                            placeholder="Ej: 7.0"
+                            class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Campo Nota 3 -->
+                <div>
+                    <label for="nota3" class="block text-sm font-medium text-slate-700 mb-1.5 flex items-center justify-between">
+                        <span>Tercera calificación</span>
+                        <span class="text-xs text-slate-400">Parcial 3</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="award" class="w-4 h-4"></i>
+                        </div>
+                        <input 
+                            type="number" 
+                            id="nota3" 
+                            step="0.01" 
+                            min="0" 
+                            max="10" 
+                            placeholder="Ej: 9.2"
+                            class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Mensaje de error de validación (oculto por defecto) -->
+                <div id="errorBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-start gap-2.5 text-amber-800 text-sm">
+                    <i data-lucide="alert-circle" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+                    <p id="errorText">Por favor, ingresa 3 calificaciones válidas entre 0 y 10.</p>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="flex gap-3 pt-2">
+                    <button 
+                        type="submit" 
+                        class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold py-3.5 px-4 rounded-xl shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        Calcular promedio
+                    </button>
+                    <button 
+                        type="button" 
+                        id="btnReset"
+                        title="Limpiar campos"
+                        class="bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-600 font-medium py-3.5 px-4 rounded-xl transition-all flex items-center justify-center cursor-pointer"
+                    >
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Contenedor del resultado (se muestra al calcular) -->
+            <div id="resultCard" class="hidden mt-6 rounded-2xl p-5 border transition-all animate-result">
+                <div class="flex items-center justify-between mb-3">
+                    <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <!-- Icono y estado dinámico -->
+                    </span>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-500 block font-medium">Promedio final</span>
+                        <span id="averageValue" class="text-3xl font-extrabold tracking-tight">0.00</span>
+                    </div>
+                </div>
+
+                <!-- Barra de progreso visual -->
+                <div class="w-full h-2.5 bg-white/70 rounded-full overflow-hidden mb-4 shadow-inner">
+                    <div id="progressBar" class="h-full rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
+                </div>
+
+                <!-- Mensaje personalizado y consejo de estudio -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-3.5 border border-white/60">
+                    <h3 id="resultTitle" class="font-bold text-sm mb-1"></h3>
+                    <p id="resultMessage" class="text-sm leading-relaxed text-slate-600"></p>
+                    <div class="mt-2.5 pt-2.5 border-t border-slate-200/70 flex items-start gap-2">
+                        <i data-lucide="lightbulb" id="tipIcon" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                        <p id="studyTip" class="text-xs font-medium text-slate-700"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pie de página con el nombre de la autora -->
+        <footer class="bg-slate-50 border-t border-slate-100 px-6 py-4 text-center">
+            <p class="text-xs text-slate-500 flex items-center justify-center gap-1.5">
+                <span>Desarrollado con</span>
+                <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500 fill-rose-500"></i>
+                <span>por <strong class="text-slate-700 font-semibold">De la cruz Angy</strong></span>
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Referencias a los elementos del DOM
+        const gradeForm = document.getElementById('gradeForm');
+        const btnReset = document.getElementById('btnReset');
+        const nota1Input = document.getElementById('nota1');
+        const nota2Input = document.getElementById('nota2');
+        const nota3Input = document.getElementById('nota3');
+        const errorBox = document.getElementById('errorBox');
+        const errorText = document.getElementById('errorText');
+        const resultCard = document.getElementById('resultCard');
+        const statusBadge = document.getElementById('statusBadge');
+        const averageValue = document.getElementById('averageValue');
+        const progressBar = document.getElementById('progressBar');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultMessage = document.getElementById('resultMessage');
+        const studyTip = document.getElementById('studyTip');
+        const tipIcon = document.getElementById('tipIcon');
+
+        // Bancos de consejos de estudio personalizados
+        const consejosAprobado = [
+            "Consejo: Mantén tu ritmo usando la técnica Pomodoro (25 min de estudio, 5 min de descanso) y repasa tus apuntes brevemente cada semana.",
+            "Consejo: ¡Excelente trabajo! Intenta enseñar un tema que domines a un compañero; explicar en voz alta refuerza mucho más lo aprendido.",
+            "Consejo: Organiza tus temas con mapas mentales o resúmenes visuales para conservar este gran nivel en tus próximos retos."
+        ];
+
+        const consejosReprobado = [
+            "Consejo: Identifica los temas donde tuviste más dificultad y divide el estudio en metas pequeñas y diarias en lugar de estudiar todo de golpe.",
+            "Consejo: Practica con ejercicios resueltos, pide apoyo a tu docente o forma un grupo de estudio para aclarar tus dudas a tiempo.",
+            "Consejo: Prueba el método de recuerdo activo: cierra tus apuntes e intenta escribir o explicar lo que recuerdas antes de volver a leer."
+        ];
+
+        // Función para mostrar un error de validación
+        function showError(message) {
+            errorText.textContent = message;
+            errorBox.classList.remove('hidden');
+            resultCard.classList.add('hidden');
+        }
+
+        // Función para ocultar el error
+        function hideError() {
+            errorBox.classList.add('hidden');
+        }
+
+        // Evento al enviar el formulario
+        gradeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            hideError();
+
+            // Leer valores y convertir a número decimal
+            const n1 = parseFloat(nota1Input.value);
+            const n2 = parseFloat(nota2Input.value);
+            const n3 = parseFloat(nota3Input.value);
+
+            // Validar que no estén vacíos
+            if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+                showError('Por favor, completa las 3 calificaciones para calcular tu promedio.');
+                return;
+            }
+
+            // Validar que estén en el rango de 0 a 10
+            if (n1 < 0 || n1 > 10 || n2 < 0 || n2 > 10 || n3 < 0 || n3 > 10) {
+                showError('Las calificaciones deben estar en un rango válido de 0 a 10.');
+                return;
+            }
+
+            // Calcular el promedio
+            const promedio = (n1 + n2 + n3) / 3;
+            const porcentaje = Math.min(Math.max((promedio / 10) * 100, 0), 100);
+            const aprobado = promedio >= 7;
+
+            // Reiniciar animación de la tarjeta de resultado
+            resultCard.classList.remove('hidden', 'animate-result');
+            void resultCard.offsetWidth; // Forzar reflow para reiniciar animación
+            resultCard.classList.add('animate-result');
+
+            // Mostrar el promedio con 2 decimales
+            averageValue.textContent = promedio.toFixed(2);
+            
+            // Actualizar barra de progreso
+            setTimeout(() => {
+                progressBar.style.width = `${porcentaje}%`;
+            }, 50);
+
+            if (aprobado) {
+                // Estilos en VERDE (Aprobado)
+                resultCard.className = 'mt-6 rounded-2xl p-5 border border-emerald-200 bg-emerald-50/90 transition-all animate-result';
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700';
+                statusBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> Aprobado`;
+                averageValue.className = 'text-3xl font-extrabold tracking-tight text-emerald-600';
+                progressBar.className = 'h-full rounded-full transition-all duration-700 ease-out bg-gradient-to-r from-emerald-400 to-green-600';
+                resultTitle.className = 'font-bold text-sm mb-1 text-emerald-800';
+                resultTitle.textContent = '¡Felicidades, lograste aprobar!';
+                resultMessage.textContent = `Tu esfuerzo dio frutos con un promedio de ${promedio.toFixed(2)}. ¡Sigue así y continúa superándote!`;
+                tipIcon.className = 'w-4 h-4 shrink-0 mt-0.5 text-emerald-600';
+                
+                // Elegir un consejo aleatorio de aprobado
+                studyTip.textContent = consejosAprobado[Math.floor(Math.random() * consejosAprobado.length)];
+            } else {
+                // Estilos en ROJO (Reprobado)
+                resultCard.className = 'mt-6 rounded-2xl p-5 border border-rose-200 bg-rose-50/90 transition-all animate-result';
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-700';
+                statusBadge.innerHTML = `<i data-lucide="x-circle" class="w-4 h-4"></i> Reprobado`;
+                averageValue.className = 'text-3xl font-extrabold tracking-tight text-rose-600';
+                progressBar.className = 'h-full rounded-full transition-all duration-700 ease-out bg-gradient-to-r from-rose-400 to-red-600';
+                resultTitle.className = 'font-bold text-sm mb-1 text-rose-800';
+                resultTitle.textContent = '¡Ánimo! No te desanimes';
+                const faltante = (7 - promedio).toFixed(2);
+                resultMessage.textContent = `Tu promedio es de ${promedio.toFixed(2)}. Te faltaron solo ${faltante} puntos para alcanzar el 7.00. ¡Con constancia lo lograrás!`;
+                tipIcon.className = 'w-4 h-4 shrink-0 mt-0.5 text-rose-600';
+                
+                // Elegir un consejo aleatorio de reprobado
+                studyTip.textContent = consejosReprobado[Math.floor(Math.random() * consejosReprobado.length)];
+            }
+
+            // Re-renderizar los iconos recién insertados en el resultado
+            lucide.createIcons();
+        });
+
+        // Evento para limpiar todos los campos y ocultar el resultado
+        btnReset.addEventListener('click', function() {
+            gradeForm.reset();
+            hideError();
+            resultCard.classList.add('hidden');
+            progressBar.style.width = '0%';
+            nota1Input.focus();
+        });
+    </script>
+</body>
+</html>
